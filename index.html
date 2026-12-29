@@ -119,7 +119,25 @@
   .suggest .avatar { width: 40px; height: 40px; }
   .footer-note { margin-top: 24px; font-size: 0.75rem; color: var(--muted); }
 
+  /* RESPONSIVE */
+  @media (max-width: 1100px) {
+    .layout { grid-template-columns: 240px minmax(0, 630px); }
+    .sidebar-right { display: none; }
+  }
+  @media (max-width: 768px) {
+    .layout { grid-template-columns: 1fr; }
+    /* Left menu turns into a bottom bar, like the phone app */
+    .sidebar-left {
+      position: fixed; bottom: 0; left: 0; right: 0; top: auto; height: 52px; z-index: 5;
+      flex-direction: row; justify-content: space-around; align-items: center;
+      padding: 0; border-right: 0; border-top: 1px solid var(--line); background: #fff;
+    }
+    .sidebar-left a { font-size: 0.8rem; padding: 8px; }
+    .sidebar-left a.logo { display: none; }
+    .feed { padding-bottom: 72px; }
+  }
 </style>
+<link rel="stylesheet" href="responsive.css">
 </head>
 <body>
 

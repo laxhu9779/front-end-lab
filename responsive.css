@@ -1,0 +1,24 @@
+/* Experiment 4: responsive rules for all pages */
+img, video { max-width: 100%; height: auto; }
+body { overflow-wrap: break-word; }
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .content { grid-template-columns: 1fr; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  /* Home page: stop the 8 bottom-bar links from overflowing (swipe sideways) */
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .sidebar-left { justify-content: flex-start; overflow-x: auto; }
+  .sidebar-left a { flex: 0 0 auto; }
+
+  /* Form */
+  fieldset { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .top { flex-direction: column; align-items: flex-start; }
+}
