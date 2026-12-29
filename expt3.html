@@ -18,6 +18,8 @@
   .field input, select, textarea { width: 100%; padding: 6px; }
   .buttons { display: flex; gap: 12px; }
   button { font: inherit; padding: 8px 16px; }
+  .error { color: #c00; }
+  [aria-invalid="true"] { border: 2px solid #c00; }
 </style>
 <link rel="stylesheet" href="responsive.css">
 </head>
@@ -31,7 +33,7 @@
 </header>
 <main>
   <h1>Get to Know Me / Connect With Me</h1>
-  <form id="connect">
+  <form id="connect" novalidate>
     <fieldset>
       <legend>Personal Details</legend>
       <div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
@@ -50,6 +52,12 @@
       <div class="field"><label for="phone">Phone number (10 digits)</label><input id="phone" name="phone" type="tel" pattern="[0-9]{10}"></div>
       <div class="field"><label for="city">City</label><input id="city" name="city" type="text"></div>
       <div class="field full"><label for="address">Address</label><textarea id="address" name="address" rows="2"></textarea></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Account Password</legend>
+      <div class="field"><label for="password">Password (8+ characters, A-Z, a-z, 0-9, symbol)</label><input id="password" name="password" type="password" autocomplete="new-password"></div>
+      <div class="field"><label for="confirm">Confirm password</label><input id="confirm" name="confirm" type="password" autocomplete="new-password"></div>
     </fieldset>
 
     <fieldset>
@@ -97,12 +105,77 @@
 <script>
   var form = document.getElementById('connect');
   var status = document.getElementById('status');
-  // No server in this lab, so show a message instead of sending the data
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    status.textContent = 'Thank you! Your details were submitted.';
+
+  // Each rule returns an error message, or an empty string if the value is valid
+  var rules = {
+    name: function (v) {
+      if (!v.trim()) return 'Please enter your name.';
+      return /^\p{L}[\p{L}\p{M} .'-]+$/u.test(v.trim()) ? '' : 'Use at least 2 characters, letters only.';
+    },
+    email: function (v) {
+      if (!v.trim()) return 'Please enter your email address.';
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Enter a valid email, like name@example.com.';
+    },
+    phone: function (v) {
+      if (!v.trim()) return 'Please enter your phone number.';
+      return /^[0-9]{10}$/.test(v.trim()) ? '' : 'Phone number must be exactly 10 digits.';
+    },
+    password: function (v) {
+      if (!v) return 'Please enter a password.';
+      return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/.test(v) ? '' : 'Password does not meet the requirements.';
+    },
+    confirm: function (v) {
+      if (!v) return 'Please re-enter your password.';
+      return v === form.elements.password.value ? '' : 'Passwords do not match.';
+    },
+    purpose: function (v) {
+      return v ? '' : 'Please choose a reason.';
+    }
+  };
+
+  // Create an error message element under each field (DOM manipulation)
+  Object.keys(rules).forEach(function (id) {
+    var input = document.getElementById(id);
+    var error = document.createElement('small');
+    error.className = 'error';
+    error.id = id + '-error';
+    input.setAttribute('aria-describedby', error.id);
+    input.parentNode.appendChild(error);
+
+    // Re-check while the user is correcting a mistake
+    input.addEventListener('input', function () {
+      status.textContent = '';
+      if (input.getAttribute('aria-invalid') === 'true') validate(id);
+    });
+    input.addEventListener('blur', function () { validate(id); });
   });
-  form.addEventListener('reset', function () { status.textContent = ''; });
+
+  function validate(id) {
+    var input = document.getElementById(id);
+    var message = rules[id](input.value);
+    document.getElementById(id + '-error').textContent = message;
+    input.setAttribute('aria-invalid', message !== '');
+    return message === '';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); // stops the page from reloading
+    var invalid = Object.keys(rules).filter(function (id) { return !validate(id); });
+    if (invalid.length) {
+      status.textContent = 'Please fix the errors above.';
+      document.getElementById(invalid[0]).focus();
+    } else {
+      status.textContent = 'Success! Thank you, ' + form.elements.name.value.trim() + '. Your details passed all checks.';
+    }
+  });
+
+  form.addEventListener('reset', function () {
+    status.textContent = '';
+    Object.keys(rules).forEach(function (id) {
+      document.getElementById(id + '-error').textContent = '';
+      document.getElementById(id).removeAttribute('aria-invalid');
+    });
+  });
 </script>
 </body>
 </html>

@@ -9,6 +9,7 @@ A personal website built step by step, inspired by Instagram.
 3. Contact form with fieldsets and labels
 4. Responsive layout for desktop, tablet and mobile
 5. Dashboard with Flexbox, CSS Grid and a menu
+6. JavaScript form validation
 
 ## Files
 
