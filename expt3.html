@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get to Know Me / Connect With Me</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; margin: 0; padding: 16px; }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+  main { max-width: 640px; margin: 0 auto; }
+  form { display: flex; flex-direction: column; gap: 16px; }
+  fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px; min-width: 0; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .full { grid-column: 1 / -1; }
+  .options { display: flex; flex-wrap: wrap; gap: 12px; }
+  input, select, textarea { font: inherit; max-width: 100%; }
+  .field input, select, textarea { width: 100%; padding: 6px; }
+  .buttons { display: flex; gap: 12px; }
+  button { font: inherit; padding: 8px 16px; }
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="expt3.html" aria-current="page">Connect</a>
+  </nav>
+</header>
+<main>
+  <h1>Get to Know Me / Connect With Me</h1>
+  <form id="connect">
+    <fieldset>
+      <legend>Personal Details</legend>
+      <div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="dob">Date of birth</label><input id="dob" name="dob" type="date"></div>
+      <div class="full options" role="radiogroup" aria-label="Gender">
+        <span>Gender:</span>
+        <label><input type="radio" name="gender" value="female"> Female</label>
+        <label><input type="radio" name="gender" value="male"> Male</label>
+        <label><input type="radio" name="gender" value="other"> Other</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Contact Information</legend>
+      <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" required></div>
+      <div class="field"><label for="phone">Phone number (10 digits)</label><input id="phone" name="phone" type="tel" pattern="[0-9]{10}"></div>
+      <div class="field"><label for="city">City</label><input id="city" name="city" type="text"></div>
+      <div class="field full"><label for="address">Address</label><textarea id="address" name="address" rows="2"></textarea></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Professional / Academic Details</legend>
+      <div class="field"><label for="org">Institution / Organization</label><input id="org" name="org" type="text"></div>
+      <div class="field"><label for="role">Designation</label><input id="role" name="role" type="text"></div>
+      <div class="field full"><label for="study">Area of study</label><input id="study" name="study" type="text"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Interests</legend>
+      <div class="full options" role="group" aria-label="Areas of interest">
+        <span>Areas of interest:</span>
+        <label><input type="checkbox" name="interest" value="technology"> Technology</label>
+        <label><input type="checkbox" name="interest" value="sports"> Sports</label>
+        <label><input type="checkbox" name="interest" value="music"> Music</label>
+        <label><input type="checkbox" name="interest" value="travel"> Travel</label>
+      </div>
+      <div class="field full"><label for="skills">Skills</label><input id="skills" name="skills" type="text" placeholder="e.g. HTML, CSS"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Purpose of Contact</legend>
+      <div class="field full"><label for="purpose">Reason</label>
+        <select id="purpose" name="purpose" required>
+          <option value="">Choose one</option>
+          <option>Collaboration</option>
+          <option>Project Discussion</option>
+          <option>Networking</option>
+          <option>General Enquiry</option>
+        </select>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Additional Information</legend>
+      <div class="field full"><label for="message">Message or introduction</label><textarea id="message" name="message" rows="4"></textarea></div>
+    </fieldset>
+
+    <div class="buttons"><button type="submit">Submit</button><button type="reset">Reset</button></div>
+    <output id="status"></output>
+  </form>
+</main>
+<footer><p>About · Help · Privacy · Terms</p></footer>
+<script>
+  var form = document.getElementById('connect');
+  var status = document.getElementById('status');
+  // No server in this lab, so show a message instead of sending the data
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.textContent = 'Thank you! Your details were submitted.';
+  });
+  form.addEventListener('reset', function () { status.textContent = ''; });
+</script>
+</body>
+</html>
