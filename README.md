@@ -8,12 +8,14 @@ A personal website built step by step, inspired by Instagram.
 2. Semantic HTML5 elements
 3. Contact form with fieldsets and labels
 4. Responsive layout for desktop, tablet and mobile
+5. Dashboard with Flexbox, CSS Grid and a menu
 
 ## Files
 
 - `index.html`: home page
 - `expt3.html`: contact form
 - `responsive.css`: responsive styles
+- `expt5.html`: dashboard
 
 ## How to run
 
