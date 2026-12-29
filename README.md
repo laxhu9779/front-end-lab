@@ -5,6 +5,7 @@ A personal website built step by step, inspired by Instagram.
 ## Experiments completed
 
 1. Personal website with profile, bio, interests and posts
+2. Semantic HTML5 elements
 
 ## Files
 

@@ -135,7 +135,7 @@
 <div class="layout">
 
   <!-- LEFT: navigation -->
-  <div class="sidebar-left" aria-label="Main">
+  <nav class="sidebar-left" aria-label="Main">
     <a class="logo" href="#">Instagram</a>
     <a class="active" href="index.html">Home</a>
     <a href="#">Search</a>
@@ -145,36 +145,36 @@
     <a href="#">Notifications</a>
     <a href="#">Create</a>
     <a href="#">Profile</a>
-  </div>
+  </nav>
 
   <!-- CENTER: profile + stories + posts -->
-  <div class="feed">
+  <main class="feed">
     <div class="feed-inner">
 
-      <div class="profile" aria-label="My profile">
+      <section class="profile" aria-label="My profile">
         <div class="avatar" role="img" aria-label="Profile picture"></div>
         <div>
           <h1>Your Name</h1>
           <p>Student learning front-end development.</p>
           <p><strong>Interests:</strong> Coding, Music, Sports</p>
         </div>
-      </div>
+      </section>
 
-      <div class="stories" aria-label="Stories">
+      <section class="stories" aria-label="Stories">
         <div class="story"><div class="avatar"></div><span>user1</span></div>
         <div class="story"><div class="avatar"></div><span>user2</span></div>
         <div class="story"><div class="avatar"></div><span>user3</span></div>
         <div class="story"><div class="avatar"></div><span>user4</span></div>
         <div class="story"><div class="avatar"></div><span>user5</span></div>
         <div class="story"><div class="avatar"></div><span>user6</span></div>
-      </div>
+      </section>
 
-      <div class="post">
-        <div class="post-head">
+      <article class="post">
+        <header class="post-head">
           <div class="avatar"></div>
           <div class="name">user1 <small>• 2h</small></div>
           <span>•••</span>
-        </div>
+        </header>
         <div class="post-image" role="img" aria-label="Post photo">Photo</div>
         <div class="post-actions">
           <button class="like-btn" aria-label="Like" aria-pressed="false"><svg class="icon"><use href="#heart"/></svg></button>
@@ -187,14 +187,14 @@
         <p><strong>user1</strong> Caption text goes here.</p>
         <p class="muted">View all 32 comments</p>
         <input class="add-comment" type="text" placeholder="Add a comment..." aria-label="Add a comment">
-      </div>
+      </article>
 
-      <div class="post">
-        <div class="post-head">
+      <article class="post">
+        <header class="post-head">
           <div class="avatar"></div>
           <div class="name">user2 <small>• 5h</small></div>
           <span>•••</span>
-        </div>
+        </header>
         <div class="post-image" role="img" aria-label="Post photo">Photo</div>
         <div class="post-actions">
           <button class="like-btn" aria-label="Like" aria-pressed="false"><svg class="icon"><use href="#heart"/></svg></button>
@@ -206,38 +206,38 @@
         <p><strong>user2</strong> Another caption.</p>
         <p class="muted">View all 12 comments</p>
         <input class="add-comment" type="text" placeholder="Add a comment..." aria-label="Add a comment">
-      </div>
+      </article>
 
     </div>
-  </div>
+  </main>
 
   <!-- RIGHT: profile + suggestions -->
-  <div class="sidebar-right" aria-label="Suggestions">
-    <div class="me">
+  <aside class="sidebar-right" aria-label="Suggestions">
+    <section class="me">
       <div class="avatar"></div>
       <div><strong>username</strong><small>Full Name</small></div>
       <button class="link">Switch</button>
-    </div>
-    <div class="suggest-head"><span>Suggested for you</span><a href="#">See all</a></div>
+    </section>
+    <header class="suggest-head"><span>Suggested for you</span><a href="#">See all</a></header>
 
-    <div class="suggest">
+    <article class="suggest">
       <div class="avatar"></div>
       <div><strong>user4</strong><small>Followed by user1</small></div>
       <button class="follow-btn"><svg class="icon icon-sm"><use href="#follow"/></svg>Follow</button>
-    </div>
-    <div class="suggest">
+    </article>
+    <article class="suggest">
       <div class="avatar"></div>
       <div><strong>user5</strong><small>Followed by user2</small></div>
       <button class="follow-btn"><svg class="icon icon-sm"><use href="#follow"/></svg>Follow</button>
-    </div>
-    <div class="suggest">
+    </article>
+    <article class="suggest">
       <div class="avatar"></div>
       <div><strong>user6</strong><small>Suggested for you</small></div>
       <button class="follow-btn"><svg class="icon icon-sm"><use href="#follow"/></svg>Follow</button>
-    </div>
+    </article>
 
-    <div class="footer-note">About · Help · Privacy · Terms</div>
-  </div>
+    <footer class="footer-note">About · Help · Privacy · Terms</footer>
+  </aside>
 
 </div>
 
